@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Feature 20: viewport meta for phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator & Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Calculator &amp; Converter</h1>
+    <!-- Feature 19: theme toggle -->
+    <button id="theme-toggle" type="button" aria-label="Toggle dark or light theme">🌙 Dark</button>
+  </header>
+
+  <main>
+    <!-- Feature 15: tab buttons -->
+    <nav class="tabs">
+      <button class="tab-btn active" type="button" data-tab="calculator-tab">Calculator</button>
+      <button class="tab-btn" type="button" data-tab="converter-tab">Converter</button>
+    </nav>
+
+    <!-- ================= Calculator tab ================= -->
+    <section id="calculator-tab" class="tab-section active">
+
+      <!-- Feature 1: calculator layout -->
+      <div class="calculator">
+        <div id="display" class="display">0</div>
+        <p id="calc-message" class="message" hidden></p>
+
+        <div class="keys">
+          <button type="button" class="key-action" data-value="C">C</button>
+          <button type="button" class="key-action" data-value="DEL" aria-label="Delete last digit">⌫</button>
+          <button type="button" class="key-action" data-value="%">%</button>
+          <button type="button" class="key-operator" data-value="/">÷</button>
+
+          <button type="button" data-value="7">7</button>
+          <button type="button" data-value="8">8</button>
+          <button type="button" data-value="9">9</button>
+          <button type="button" class="key-operator" data-value="*">×</button>
+
+          <button type="button" data-value="4">4</button>
+          <button type="button" data-value="5">5</button>
+          <button type="button" data-value="6">6</button>
+          <button type="button" class="key-operator" data-value="-">−</button>
+
+          <button type="button" data-value="1">1</button>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="3">3</button>
+          <button type="button" class="key-operator" data-value="+">+</button>
+
+          <button type="button" class="key-action" data-value="SIGN">±</button>
+          <button type="button" data-value="0">0</button>
+          <button type="button" data-value=".">.</button>
+          <button type="button" class="key-equals" data-value="=">=</button>
+        </div>
+      </div>
+
+      <!-- Features 11-14: history -->
+      <div class="history">
+        <div class="history-header">
+          <h2>History</h2>
+          <button id="clear-history" type="button">Clear</button>
+        </div>
+        <p id="history-empty" class="empty-text">No calculations yet</p>
+        <ul id="history-list"></ul>
+      </div>
+    </section>
+
+    <!-- ================= Converter tab ================= -->
+    <section id="converter-tab" class="tab-section">
+
+      <!-- Features 15 & 16: unit converter -->
+      <div class="card">
+        <h2>Unit Converter</h2>
+
+        <label for="unit-type">Conversion</label>
+        <select id="unit-type">
+          <option value="cm-inch">cm → inch</option>
+          <option value="inch-cm">inch → cm</option>
+          <option value="kg-lb">kg → lb</option>
+          <option value="lb-kg">lb → kg</option>
+          <option value="c-f">°C → °F</option>
+          <option value="f-c">°F → °C</option>
+        </select>
+
+        <label for="unit-input">Value</label>
+        <input id="unit-input" type="number" step="any" placeholder="Enter a value">
+        <small id="unit-error" class="error-text"></small>
+
+        <p id="unit-result" class="result"></p>
+      </div>
+
+      <!-- Feature 17: currency converter -->
+      <div class="card">
+        <h2>Currency Converter</h2>
+
+        <label for="currency-amount">Amount</label>
+        <input id="currency-amount" type="number" step="any" placeholder="Enter an amount">
+        <small id="currency-error" class="error-text"></small>
+
+        <div class="row">
+          <div>
+            <label for="currency-from">From</label>
+            <select id="currency-from"></select>
+          </div>
+          <div>
+            <label for="currency-to">To</label>
+            <select id="currency-to"></select>
+          </div>
+        </div>
+
+        <p id="currency-result" class="result"></p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
